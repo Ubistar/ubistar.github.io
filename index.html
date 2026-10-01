@@ -9,14 +9,14 @@
   <script src="./version.js?v=3.3.0"></script>
   <title>蠡歪 · 直播观察室</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=3.3.0">
-  <script type="module" src="./app.js?v=3.3.0"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.4.0">
+  <script type="module" src="./app.js?v=3.4.0"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要内容</a>
   <div class="scene" aria-hidden="true">
     <canvas id="wallpaper"></canvas>
-    <video id="liveVideo" muted autoplay playsinline disablepictureinpicture preload="none" crossorigin="anonymous"></video>
+    <iframe id="livePlayer" title="B站静音直播背景" allow="autoplay; encrypted-media" scrolling="no" tabindex="-1" referrerpolicy="no-referrer"></iframe>
     <div class="scene-veil"></div><div class="scene-grain"></div>
   </div>
   <div class="app-shell" id="appShell">

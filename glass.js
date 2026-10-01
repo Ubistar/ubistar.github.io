@@ -56,10 +56,13 @@ function readableTint(colors,light){
   return high;
 }
 export class BackgroundContrast{
-  constructor(video,wallpaper){this.video=video;this.wallpaper=wallpaper;this.sample=document.createElement('canvas');this.sample.width=120;this.sample.height=80;this.ctx=this.sample.getContext('2d',{willReadFrequently:true});this.failedVideo=false;this.last=0;this.loop=this.loop.bind(this);requestAnimationFrame(this.loop);video.addEventListener('loadeddata',()=>{this.failedVideo=false;});}
+  constructor(video,wallpaper){this.video=video;this.wallpaper=wallpaper;this.sample=document.createElement('canvas');this.sample.width=120;this.sample.height=80;this.ctx=this.sample.getContext('2d',{willReadFrequently:true});this.failedVideo=false;this.last=0;this.loop=this.loop.bind(this);requestAnimationFrame(this.loop);video?.addEventListener('loadeddata',()=>{this.failedVideo=false;});}
   loop(now){if(!document.hidden&&document.body.dataset.modalMotion!=='true'&&now-this.last>650){this.last=now;this.update();}requestAnimationFrame(this.loop);}
   update(){
     const {ctx,video,sample}=this;let usable=true;
+    // A cross-origin player is composited behind the glass but cannot be sampled.
+    // Protect text directly without trying (and failing) to read its pixels.
+    if(document.body.dataset.media==='playing'&&!video){this.protect();return;}
     try{
       if(document.body.dataset.media==='playing'&&video.readyState>=2&&!this.failedVideo){const vr=video.videoWidth/video.videoHeight,pr=innerWidth/innerHeight;let sw=video.videoWidth,sh=video.videoHeight;if(vr>pr)sw=sh*pr;else sh=sw/pr;ctx.drawImage(video,(video.videoWidth-sw)/2,(video.videoHeight-sh)/2,sw,sh,0,0,120,80);}
       else if(document.body.dataset.media==='playing'&&this.failedVideo){usable=false;}
@@ -76,8 +79,9 @@ export class BackgroundContrast{
         node.style.setProperty('--tint',light?`rgba(241,251,245,${alpha})`:`rgba(5,24,31,${alpha})`);
       });
       document.body.dataset.contrast='sampled';
-    }catch{this.failedVideo=true;sample.width=120;document.body.dataset.contrast='protected';document.querySelectorAll('.glass,[data-contrast-zone]').forEach(node=>{node.dataset.tone='dark';node.style.setProperty('--tint','rgba(5,24,31,.70)');});}
+    }catch{this.failedVideo=true;sample.width=120;this.protect();}
   }
+  protect(){document.body.dataset.contrast='protected';document.querySelectorAll('.glass,[data-contrast-zone]').forEach(node=>{node.dataset.tone='dark';node.style.setProperty('--tint','rgba(5,24,31,.70)');});}
 }
 
 document.addEventListener('glass-settled',()=>{refreshGlass();for(const[node,record]of watched){if(record.dirty&&node.offsetWidth)filterFor(node,node.offsetWidth,node.offsetHeight);}});
