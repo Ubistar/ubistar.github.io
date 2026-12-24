@@ -1,5 +1,5 @@
 import {normalize, current, dateCN, clock, time, hasNumber, pad, createClient, verdict, esc, stale} from './lib/data.js?v=4';
-import {attachModuleInteractions, ModuleDialog} from './lib/interaction.js?v=4';
+import {attachModuleInteractions, ModuleDialog} from './lib/interaction.js?v=4.0.1';
 import {LiveBackground} from './lib/media.js?v=4';
 import {reports, historyRows, detail, trend, lastWeek, count, ratio} from './lib/views.js?v=4';
 
